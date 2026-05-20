@@ -1,0 +1,19 @@
+{
+  "services": {
+    "api": {
+      "dockerfile": "backend/Dockerfile",
+      "environmentVariables": {
+        "PORT": "5000",
+        "NODE_ENV": "production"
+      },
+      "volumes": []
+    },
+    "web": {
+      "builder": "nixpacks",
+      "root": "frontend",
+      "environmentVariables": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
