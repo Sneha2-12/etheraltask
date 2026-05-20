@@ -1,4 +1,25 @@
 import { useState } from "react";
+
+const Login = () => {
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    console.log("Login Data:", formData);
+  };
+
   return (
     <div className="min-h-screen bg-zinc-950 flex items-center justify-center px-4">
 
@@ -33,7 +54,10 @@ import { useState } from "react";
           className="w-full p-4 rounded-xl bg-zinc-800 text-white mb-6 outline-none"
         />
 
-        <button className="w-full bg-violet-600 hover:bg-violet-700 transition-all p-4 rounded-xl text-white font-semibold">
+        <button
+          type="submit"
+          className="w-full bg-violet-600 hover:bg-violet-700 transition-all p-4 rounded-xl text-white font-semibold"
+        >
           Login
         </button>
 
